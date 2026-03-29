@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACARE — Modern Security Operations Center</title>
+    <meta name="description" content="ACARE v1.0 — Unified Security Operations Center for Cloud-Aware Threat Management.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="https://img.icons8.com/neon/96/shield.png" type="image/x-icon">
+</head>
+<body class="dark-theme">
+    <div class="app-layout">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="logo-wrapper">
+                    <img src="logo.png" alt="ACARE">
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" onclick="switchMainTab('dashboard')" id="nav-dashboard">
+                        <div class="nav-icon"><i class="fas fa-th-large"></i></div>
+                        <span class="nav-label">Dashboard</span>
+                    </li>
+                    <li class="nav-item" onclick="switchMainTab('assets')" id="nav-assets">
+                        <div class="nav-icon"><i class="fas fa-laptop-code"></i></div>
+                        <span class="nav-label">Assets</span>
+                    </li>
+                    <li class="nav-item" onclick="switchMainTab('vulnerabilities')" id="nav-vulnerabilities">
+                        <div class="nav-icon"><i class="fas fa-shield-virus"></i></div>
+                        <span class="nav-label">Vulnerabilities</span>
+                    </li>
+                    <li class="nav-item" onclick="switchMainTab('events')" id="nav-events">
+                        <div class="nav-icon"><i class="fas fa-shield-halved"></i></div>
+                        <span class="nav-label">Events (SIEM)</span>
+                    </li>
+                    <li class="nav-item" onclick="switchMainTab('compliance')" id="nav-compliance">
+                        <div class="nav-icon"><i class="fas fa-clipboard-check"></i></div>
+                        <span class="nav-label">Compliance</span>
+                    </li>
+                    <li class="nav-item" onclick="switchMainTab('risk')" id="nav-risk">
+                        <div class="nav-icon"><i class="fas fa-chart-line"></i></div>
+                        <span class="nav-label">Risk management</span>
+                    </li>
+                    <li class="nav-item" onclick="switchMainTab('vendor')" id="nav-vendor">
+                        <div class="nav-icon"><i class="fas fa-handshake"></i></div>
+                        <span class="nav-label">Vendor risk management</span>
+                    </li>
+                    <li class="nav-item" onclick="switchMainTab('policies')" id="nav-policies">
+                        <div class="nav-icon"><i class="fas fa-file-contract"></i></div>
+                        <span class="nav-label">Policies</span>
+                    </li>
+                    <li class="nav-item" onclick="switchMainTab('tickets')" id="nav-tickets">
+                        <div class="nav-icon"><i class="fas fa-ticket"></i></div>
+                        <span class="nav-label">Tickets</span>
+                    </li>
+                    <li class="nav-item" onclick="switchMainTab('settings')" id="nav-settings">
+                        <div class="nav-icon"><i class="fas fa-cog"></i></div>
+                        <span class="nav-label">Settings</span>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+            
+            <!-- TOP BAR -->
+            <header class="top-bar">
+                <div class="top-left">
+                    <div class="breadcrumb">
+                        <i class="fab fa-microsoft ms-logo"></i>
+                        <span class="breadcrumb-text">Microsoft</span>
+                    </div>
+                    <div class="service-dots">
+                        <span class="svc-dot" id="svc-sentinel" title="Sentinel Shield :5050"></span>
+                        <span class="svc-dot" id="svc-mockapi" title="MockAPI Proxy :8000"></span>
+                        <span class="svc-dot" id="svc-redteam" title="Red-Team Engine :7070"></span>
+                        <span class="svc-dot" id="svc-vulnlab" title="Vulnerable Lab :5000"></span>
+                    </div>
+                </div>
+                <div class="top-right">
+                    <div class="top-action-icons">
+                        <div class="icon-btn bell-btn">
+                            <i class="far fa-bell"></i>
+                            <span class="notification-dot" id="notif-dot"></span>
+                        </div>
+                        <div class="icon-btn search-toggle">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <img src="https://ui-avatars.com/api/?name=Admin+Security&background=7c3aed&color=fff" alt="User">
+                        </div>
+                        <span class="user-email">admin.security@gmail.com</span>
+                        <i class="fas fa-chevron-right user-chevron"></i>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-body">
+                
+                <!-- TAB: DASHBOARD -->
+                <div id="tab-dashboard" class="main-tab active">
+                    <div class="sub-nav">
+                        <button class="sub-nav-btn active">Quick look</button>
+                        <button class="sub-nav-btn">Assets</button>
+                        <button class="sub-nav-btn">Events</button>
+                        <button class="sub-nav-btn">Vulnerabilities</button>
+                        <button class="sub-nav-btn">Compliance</button>
+                        <button class="sub-nav-btn">Risk</button>
+                        <button class="sub-nav-btn">Vendor risk</button>
+                        <button class="sub-nav-btn">Policies</button>
+                        <button class="sub-nav-btn">Tickets</button>
+                    </div>
+
+                    <div class="dashboard-stats-row">
+                        <div class="stat-card-mini">
+                            <div class="stat-icon purple"><i class="fas fa-desktop"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Monitored Apps</span>
+                                <h3 class="stat-value" id="stats-total-assets">—</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card-mini">
+                            <div class="stat-icon orange"><i class="fas fa-plug"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Scannable Apps</span>
+                                <h3 class="stat-value" id="stats-assets-connected">—</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card-mini">
+                            <div class="stat-icon blue"><i class="fas fa-server"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Total Events</span>
+                                <h3 class="stat-value" id="stats-total-events">—</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card-mini">
+                            <div class="stat-icon pink"><i class="fas fa-bell"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-label">DLP Alerts</span>
+                                <h3 class="stat-value" id="stats-total-alerts">—</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card-mini">
+                            <div class="stat-icon dark-pink"><i class="fas fa-triangle-exclamation"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Blocked</span>
+                                <h3 class="stat-value" id="stats-incidents">—</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card-mini">
+                            <div class="stat-icon green"><i class="fas fa-robot"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-label">Attack Modules</span>
+                                <h3 class="stat-value" id="stats-automations">—</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <!-- Histogram Chart -->
+                        <div class="chart-card histogram-panel wide">
+                            <div class="panel-header">
+                                <h3>Events histogram</h3>
+                                <div class="date-selector" id="histogram-date">Last 30 days <i class="fas fa-chevron-down"></i></div>
+                            </div>
+                            <div class="chart-legend">
+                                <span class="legend-item"><span class="dot red"></span> Blocked</span>
+                                <span class="legend-item"><span class="dot purple"></span> Warned</span>
+                                <span class="legend-item"><span class="dot green"></span> Allowed</span>
+                                <span class="legend-item"><span class="dot blue"></span> Total</span>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="histogramChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Donut Chart -->
+                        <div class="chart-card vulnerability-panel">
+                            <div class="panel-header">
+                                <h3>Alert Severity Classification</h3>
+                                <div class="date-selector">Live <i class="fas fa-signal"></i></div>
+                            </div>
+                            <div class="donut-chart-wrapper">
+                                <div class="chart-container-donut">
+                                    <canvas id="vulnDonutChart"></canvas>
+                                    <div class="donut-center-value" id="donut-total">0</div>
+                                </div>
+                                <div class="donut-legend">
+                                    <div class="donut-legend-item">
+                                        <div class="legend-left"><span class="dot red"></span> High</div>
+                                        <span class="legend-val">0</span>
+                                    </div>
+                                    <div class="donut-legend-item">
+                                        <div class="legend-left"><span class="dot purple"></span> Medium</div>
+                                        <span class="legend-val">0</span>
+                                    </div>
+                                    <div class="donut-legend-item">
+                                        <div class="legend-left"><span class="dot pink"></span> Low</div>
+                                        <span class="legend-val">0</span>
+                                    </div>
+                                    <div class="donut-legend-item">
+                                        <div class="legend-left"><span class="dot green"></span> Info</div>
+                                        <span class="legend-val">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Asset by OS Chart -->
+                        <div class="chart-card os-panel">
+                            <div class="panel-header">
+                                <h3>Monitored Apps by Category</h3>
+                                <div class="date-selector">Live <i class="fas fa-signal"></i></div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="osBarChart"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Events Table Preview -->
+                        <div class="chart-card events-list-panel">
+                            <div class="panel-header">
+                                <h3>Recent Alerts</h3>
+                                <div class="date-selector">Live <i class="fas fa-signal"></i></div>
+                            </div>
+                            <div class="events-tabs">
+                                <button class="event-tab-btn active">TOP SEVERITY</button>
+                                <button class="event-tab-btn">LATEST</button>
+                            </div>
+                            <div class="events-mini-list">
+                                <div class="event-item">
+                                    <span class="event-desc" style="color:#64748b;"><i class="fas fa-spinner fa-spin"></i> Awaiting backend data…</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Events Severity Horizontal Bar -->
+                        <div class="chart-card severity-bar-panel">
+                            <div class="panel-header">
+                                <h3>Service Metrics Overview</h3>
+                                <div class="date-selector">Live <i class="fas fa-signal"></i></div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="severityBarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB: EVENTS (SIEM) -->
+                <div id="tab-events" class="main-tab">
+                    <div class="events-view-container">
+                        <div class="events-tabs-row">
+                            <div class="events-nav-tabs">
+                                <button class="event-nav-btn active">Host Events</button>
+                                <button class="event-nav-btn">Network Events</button>
+                                <button class="event-nav-btn">Cloud Events</button>
+                                <button class="event-nav-btn">IAM events</button>
+                            </div>
+                            <div class="events-data-total" id="events-total-count">— alerts</div>
+                        </div>
+
+                        <div class="events-filters-bar">
+                            <div class="search-filter-wrapper">
+                                <div class="events-search">
+                                    <input type="text" placeholder="Search events..." id="events-main-search">
+                                    <i class="fas fa-search search-icon"></i>
+                                </div>
+                                <button class="filter-trigger-btn" onclick="toggleEventFilterModal()">
+                                    <i class="fas fa-sliders"></i>
+                                </button>
+                            </div>
+                            <div class="date-range-filter">
+                                <span class="date-label">Date:</span>
+                                <button class="date-picker-btn">Last 30 days <i class="fas fa-chevron-down"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="events-table-wrapper">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox"></th>
+                                        <th>EVENT DATE</th>
+                                        <th>TIME</th>
+                                        <th>DETECTIONS</th>
+                                        <th>SOURCE</th>
+                                        <th>SEVERITY</th>
+                                        <th>ACTION</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="events-table-body">
+                                    <!-- Populated dynamically from Sentinel /api/alerts -->
+                                    <tr>
+                                        <td colspan="8" style="text-align:center;color:#64748b;padding:40px;">
+                                            <i class="fas fa-satellite-dish" style="font-size:24px;display:block;margin-bottom:8px;"></i>
+                                            Connecting to Sentinel Shield…
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="pagination-footer">
+                            <div class="pagination">
+                                <button class="page-btn active">1</button>
+                                <button class="page-btn">2</button>
+                                <button class="page-btn">3</button>
+                                <button class="page-btn">4</button>
+                                <button class="page-btn">5</button>
+                                <span class="page-dots">...</span>
+                                <button class="page-btn">10</button>
+                                <button class="page-btn nav"><i class="fas fa-chevron-right"></i></button>
+                                <button class="page-btn nav"><i class="fas fa-angles-right"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OVERLAYS / MODALS -->
+                
+                <!-- Event Filter Modal (Simulated in Screenshot) -->
+                <div class="modal-overlay" id="filter-modal">
+                    <div class="filter-dialog glass">
+                        <div class="filter-header">
+                            <h2>Event filter</h2>
+                            <button class="close-btn" onclick="toggleEventFilterModal()"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="filter-body">
+                            <div class="filter-group">
+                                <label>Source IP</label>
+                                <input type="text" class="filter-input">
+                            </div>
+                            <div class="filter-group">
+                                <label>Source Port</label>
+                                <input type="text" class="filter-input">
+                            </div>
+                            <div class="filter-row">
+                                <div class="filter-group half">
+                                    <label>Alert level</label>
+                                    <div class="custom-select">
+                                        <span>Multiple select</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                                <div class="filter-group half">
+                                    <label>Multiple select</label>
+                                    <div class="custom-select disabled">
+                                        <span>Select some options</span>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <label>Destination IP</label>
+                                <input type="text" class="filter-input">
+                            </div>
+                            <div class="filter-group">
+                                <label>Destination Port</label>
+                                <input type="text" class="filter-input">
+                            </div>
+                        </div>
+                        <div class="filter-footer">
+                            <button class="btn-text" onclick="toggleEventFilterModal()">Discard</button>
+                            <button class="btn-solid" onclick="toggleEventFilterModal()">Accept filter</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Context Menu (Simulated Edit/Delete) -->
+                <div class="context-menu" id="row-context-menu">
+                    <div class="menu-item">
+                        <span class="menu-label">Edit</span>
+                        <i class="far fa-edit"></i>
+                    </div>
+                    <div class="menu-item delete">
+                        <span class="menu-label">Delete</span>
+                        <i class="far fa-trash-alt"></i>
+                    </div>
+                </div>
+
+                <!-- Host IPs count popup -->
+                <div class="ips-popup glass" id="ips-popup">
+                    <div class="popup-header">
+                        <h3>Host IPs count</h3>
+                        <i class="fas fa-times"></i>
+                    </div>
+                    <table class="mini-table">
+                        <thead>
+                            <tr><th>#</th><th>IP</th><th>COUNT</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>1</td><td>192.168.22.30</td><td>28</td></tr>
+                            <tr><td>2</td><td>192.168.22.30</td><td>10</td></tr>
+                            <tr><td>3</td><td>192.168.22.30</td><td>2</td></tr>
+                            <tr><td>4</td><td>192.168.22.30</td><td>9</td></tr>
+                            <tr><td>5</td><td>192.168.22.30</td><td>13</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <!-- LOG COMPONENT (Persistent from previous version) -->
+    <div class="persistent-log-drawer">
+        <div class="log-header" onclick="toggleLog()">
+            <span><i class="fas fa-terminal"></i> Console Logs</span>
+            <i class="fas fa-chevron-up log-chevron"></i>
+        </div>
+        <div class="log-body" id="log-body">
+            <!-- Logs go here -->
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
